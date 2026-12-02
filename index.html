@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>库存与商品价格管理平台</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#13233a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="库存管理">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#18272a;background:#f2f6f5;--green:#126652;--line:#dce6e3;--muted:#516561}*{box-sizing:border-box}body{margin:0}.layout{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}aside{background:#102d28;color:#e0f2ec;padding:30px 18px;display:flex;flex-direction:column;gap:38px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px;font-weight:800;font-size:20px}.mark{display:grid;place-items:center;background:#b6efd3;color:#153d34;border-radius:11px;width:39px;height:39px}.mark svg{width:22px}nav{display:grid;gap:8px}nav button{background:none;text-align:left;color:#d4e6e0;border-color:transparent;font-weight:650;width:100%}nav button[aria-current]{background:#245546;color:#fff}nav button:hover{background:#245546}.foot{margin-top:auto;padding:0 10px;font-size:14px;color:#b7cdc5}main{width:100%;max-width:1600px;margin:0 auto;padding:32px 36px 60px}.top,.actions,.filters,.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.panel-head{justify-content:space-between}.eyebrow{color:var(--green);font-weight:750;font-size:14px}.top h1{margin:5px 0 8px;font-size:clamp(25px,3vw,38px);letter-spacing:-.05em}.muted{color:var(--muted);margin:0}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:#fff;color:#183b32;cursor:pointer;white-space:nowrap}button:hover{border-color:#83ae9f}button:disabled{opacity:.48;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700}.stats{margin:27px 0 23px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px}.stat{padding:17px 19px;display:grid;gap:8px;color:var(--muted);font-size:14px}.stat strong{color:#193630;font-size:27px}.stat.alert strong{color:#9b4e23}.panel-head{padding:19px 20px 13px}.panel h2{margin:0;font-size:20px}.filters{padding:0 20px 17px}.filters input{flex:1;min-width:210px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{padding:13px;text-align:left;border-top:1px solid var(--line)}th:first-child,td:first-child{padding-left:20px}th{color:var(--muted);background:#f7faf9;font-weight:650}td b{color:#173c33}.sub{display:block;color:var(--muted);font-size:13px;margin-top:4px}.pill{padding:4px 9px;border-radius:20px;background:#e8f5ee;color:#155d48;font-weight:700}.low{background:#fff0df;color:#8b401a}.none{background:#fbe9e7;color:#94322a}.empty{text-align:center;padding:43px 14px;color:var(--muted)}#status{min-height:24px;margin:16px 0 0;color:#175d49;font-size:14px}#status:empty{display:none}#status.error,#formError{color:#a12b24}input,select,textarea{border:1px solid #afc5be;border-radius:8px;padding:9px 10px;background:white;color:#172e28;min-width:0;width:auto}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #238968;outline-offset:2px}dialog{border:1px solid var(--line);border-radius:16px;padding:23px;width:min(680px,calc(100% - 26px));max-height:90vh;color:inherit}dialog::backdrop{background:#0b241eb0}dialog h2{margin:0 0 17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.grid label,.order-line label{display:grid;gap:5px;font-size:14px}.wide{grid-column:1/-1}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}.order-line{display:grid;grid-template-columns:minmax(130px,2fr) minmax(58px,.5fr) minmax(86px,.8fr) auto;align-items:end;gap:8px;margin-bottom:10px}.order-line select,.order-line input{width:100%}.order-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.receipt p{margin:6px 0}.receipt table{margin:16px 0}.panel{margin-top:20px}@media(max-width:940px){.layout{grid-template-columns:177px minmax(0,1fr)}main{padding:25px 20px}.brand{font-size:16px}}@media(max-width:640px){.layout{display:block}aside{padding:14px;gap:12px}nav{display:flex;overflow:auto}.foot{display:none}main{padding:20px 13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:11px 13px}.stat strong{font-size:23px}.order-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.order-line label:first-child{grid-column:1/-1}}
+main{padding-top:38px}.top>div:first-child{flex:1 1 380px}aside{background:#13233a}.mark{background:#c7ed80;color:#203044}nav button[aria-current],nav button:hover{background:#2b405a}.foot{color:#c0cada}:root{background:#f2f5fa;--green:#284ed0;--line:#dbe3ef;--muted:#4d6077}.stat{box-shadow:0 3px 12px #15356008}.stat strong,.panel td b{color:#172b49}.stat strong{overflow-wrap:anywhere}.pill.fresh{background:#e9eeff;color:#2848a2}.pill.legacy{background:#edf0f5;color:#45556a}.panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel-grid .panel{margin:0;min-width:0}.panel-grid .scroll{max-height:360px}.panel-grid h3{margin:0;padding:16px 20px}.panel-grid .empty{padding:24px 14px}.panel.dashboard{border:0;background:transparent}.actions button,.filters select{min-height:42px}@media(max-width:800px){.panel-grid{grid-template-columns:1fr}}@media(max-width:640px){main{padding-top:20px}.top>div:first-child{flex-basis:100%}.actions{gap:8px}.actions button{padding-inline:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid :is(input,select,textarea){width:100%}}
+@media print{body{background:white}.layout,#formError,.dialog-actions{display:none}dialog{position:static;max-height:none;width:100%;border:0;margin:0}dialog::backdrop{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h16l1 12H3L4 9Z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>库存与价格管理</div>
+<nav aria-label="门店功能"><button data-tab="overview" aria-current="page">经营看板</button><button data-tab="products">货品与库存</button><button data-tab="movements">出入库记录</button><button data-tab="orders">销售单据</button><button data-tab="categories">产品类目</button></nav>
+<div class="foot">单机版 · 数据保存在此浏览器</div></aside>
+<main><header class="top"><div><div class="eyebrow" id="date"></div><h1 id="head">货品与库存</h1><p class="muted" id="intro">按款号、款名和库位找货，查看各颜色尺码的现存量。</p></div><div class="actions" id="actions"></div></header>
+<p class="muted" style="margin-top:12px">库存和销售记录保存在当前浏览器，不会同步到线上平台或其他设备。</p><p id="status" role="status">正在读取门店数据…</p><section class="stats" id="stats" aria-label="库存摘要"></section><section class="panel" id="panel"></section></main>
+</div>
+<dialog id="dialog"><h2 id="dialogTitle"></h2><form id="form"></form></dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const dialog = byId('dialog');
+const form = byId('form');
+const dateFormat = new Intl.DateTimeFormat('zh-CN', { timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit', weekday:'long' });
+const day = value => dateFormat.format(value);
+byId('date').textContent = day(new Date());
+const time = value => new Date(value).toLocaleString('zh-CN', { timeZone:'Asia/Shanghai', hour12:false });
+const money = cents => '¥' + (cents / 100).toFixed(2);
+const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const id = () => {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)),
+    byte => byte.toString(16).padStart(2,'0')).join('');
+};
+const storageKey = 'apparel-inventory-html-v1';
+function readStore() {
+  const raw = localStorage.getItem(storageKey);
+  if (raw !== null) return JSON.parse(raw);
+  return {revision:0,data:{products:[],categories:['上装','裤装','裙装','外套','配饰'],orders:[],movements:[]}};
+}
+let data, revision, tab = 'overview', query = '', category = '', stock = '', lifecycle = '', busy = false;
+const titles = {
+  overview:['经营看板','查看当前库存、库存成本和今日销售。'],
+  movements:['出入库记录','查看每次库存变动的时间、数量和原因。'],
+  products:['货品与库存','按款号、款名和库位找货，查看各颜色尺码的现存量。'],
+  orders:['销售单据','查看每笔销售、实收金额和货品明细，支持打印。'],
+  categories:['产品类目','管理门店货品的分类。']
+};
+function status(message, error = false) {
+  byId('status').textContent = message;
+  byId('status').classList.toggle('error', error);
+}
+const stage = p => ['新品','老品'].includes(p.lifecycle) ? p.lifecycle : '未标记';
+const movementList = state => state.movements ?? [];
+function recordMovement(state, p, change, reason) {
+  if (!change) return;
+  (state.movements ??= []).push({
+    date:new Date().toISOString(), name:p.name, sku:p.sku, color:p.color, size:p.size,
+    change, balance:p.qty, reason
+  });
+}
+async function load(background = false) {
+  const startedAt = revision;
+  try {
+    const json = readStore();
+    if (background && (busy || dialog.open || revision !== startedAt || json.revision === revision)) return;
+    const active = document.activeElement;
+    const editingSearch = active?.id === 'query';
+    const selection = editingSearch ? [active.selectionStart, active.selectionEnd] : null;
+    ({ data, revision } = json);
+    status('');
+    render();
+    if (selection) {
+      byId('query').focus();
+      byId('query').setSelectionRange(...selection);
+    }
+  } catch (error) {
+    if (!background) status(error.message || '读取失败，请重新加载页面。', true);
+  }
+}
+async function save(next, message) {
+  const commit = () => {
+    if (readStore().revision !== revision) throw Error('库存已在另一个页面更新。请关闭窗口，刷新页面后重试。');
+    const nextRevision = revision + 1;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({revision:nextRevision,data:next}));
+    } catch {
+      throw Error('浏览器无法保存数据。请检查存储权限和可用空间。');
+    }
+    revision = nextRevision;
+  };
+  if (navigator.locks) await navigator.locks.request(storageKey,commit);
+  else commit();
+  data = next;
+  dialog.close();
+  render();
+  status(message);
+}
+function panel(title, description, content) {
+  byId('panel').innerHTML = '<div class="panel-head"><div><h2>' + title + '</h2><p class="muted" id="panelDescription">' + description + '</p></div></div>' + content;
+}
+function table(headers, rows, empty) {
+  return rows.length ? '<div class="scroll"><table><thead><tr>' + headers.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' : '<div class="empty">' + empty + '</div>';
+}
+function render() {
+  if (!data) return;
+  [byId('head').textContent, byId('intro').textContent] = titles[tab];
+  document.querySelectorAll('[data-tab]').forEach(button => {
+    if (button.dataset.tab === tab) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  const available = data.products.some(p => p.qty > 0);
+  const orderButton = '<button class="primary" data-action="order"' + (available ? '' : ' disabled title="请先登记有库存的货品"') + '>新建销售单</button>';
+  const moveButtons = '<button data-action="inbound"'+(data.products.length?'':' disabled')+'>快速入库</button><button data-action="outbound"'+(available?'':' disabled')+'>快速出库</button>';
+  const productButtons = '<button data-action="export">导出 CSV 盘点表</button><button data-action="product">＋ 新增货品</button>';
+  const actions = {
+    overview:moveButtons + productButtons + orderButton,
+    products:moveButtons + productButtons,
+    movements:moveButtons,
+    orders:orderButton,
+    categories:'<button class="primary" data-action="category">＋ 新增类目</button>'
+  };
+  byId('actions').innerHTML = actions[tab];
+  byId('panel').classList.toggle('dashboard',tab==='overview');
+  const today = data.orders.filter(o => day(new Date(o.date)) === day(new Date()));
+  const stats = [
+    ['库存成本', money(data.products.reduce((sum,p)=>sum+p.qty*p.cost,0))],
+    ['库存总量', data.products.reduce((sum,p)=>sum+p.qty,0) + ' 件'],
+    ['库存预警', data.products.filter(p=>p.qty<=p.min).length + ' 种'],
+    ['今日销售', money(today.reduce((sum,o)=>sum+o.total,0))]
+  ];
+  byId('stats').innerHTML = stats.map(([label,value],i)=>'<div class="stat'+(i===2?' alert':'')+'">'+label+'<strong>'+value+'</strong></div>').join('');
+  if (tab === 'overview') {
+    const alerts = data.products.filter(p=>p.qty<=p.min);
+    const stages = ['新品','老品','未标记'].map(label=>{
+      const products = data.products.filter(p=>stage(p)===label);
+      return '<tr><td>'+label+'</td><td>'+products.length+'</td><td>'+products.reduce((n,p)=>n+p.qty,0)+'</td></tr>';
+    });
+    byId('panel').innerHTML = '<div class="panel-grid"><section class="panel"><h3>库存预警</h3>'+
+      table(['货品规格','现存','预警线'],alerts.map(p=>'<tr><td><b>'+safe(p.name)+'</b><span class="sub">'+safe(p.sku+' · '+p.color+' / '+p.size+' · '+(p.location||'未设置库位'))+'</span></td><td>'+p.qty+'</td><td>'+p.min+'</td></tr>'),'当前没有低库存或售罄货品。')+
+      '</section><section class="panel"><h3>新品与老品</h3>'+table(['生命周期','规格数','库存件数'],stages,'')+
+      '</section></div><section class="panel"><div class="panel-head"><h2>最近出入库</h2><button data-tab="movements">全部记录</button></div>'+movementTable(8)+'</section>';
+  } else if (tab === 'movements') {
+    panel('出入库流水',movementList(data).length+' 条记录',movementTable());
+  } else if (tab === 'products') {
+    panel('货品清单','', '<div class="filters"><input id="query" aria-label="搜索货品" placeholder="搜索款号、名称、颜色、尺码或库位" value="'+safe(query)+'"><select id="categoryFilter" aria-label="按类目筛选"><option value="">全部类目</option>'+data.categories.map(c=>'<option>'+safe(c)+'</option>').join('')+'</select><select id="stockFilter" aria-label="按库存筛选"><option value="">全部库存</option><option value="low">低库存</option><option value="out">已售罄</option></select><select id="lifecycleFilter" aria-label="按生命周期筛选"><option value="">全部标签</option><option>新品</option><option>老品</option><option>未标记</option></select></div><div id="rows"></div>');
+    byId('categoryFilter').value = category;
+    byId('stockFilter').value = stock;
+    byId('lifecycleFilter').value = lifecycle;
+    byId('lifecycleFilter').onchange = event => { lifecycle = event.target.value; productRows(); };
+    byId('query').oninput = event => { query = event.target.value; productRows(); };
+    byId('categoryFilter').onchange = event => { category = event.target.value; productRows(); };
+    byId('stockFilter').onchange = event => { stock = event.target.value; productRows(); };
+    productRows();
+  } else if (tab === 'orders') {
+    panel('销售记录',data.orders.length+' 张销售单',table(['单号','日期','件数','实收','操作'], [...data.orders].reverse().map(o=>'<tr><td><b>'+safe(o.number)+'</b></td><td>'+time(o.date)+'</td><td>'+o.lines.reduce((n,l)=>n+l.count,0)+'</td><td>'+money(o.total)+'</td><td><button data-action="receipt" data-id="'+safe(o.id)+'">查看单据</button></td></tr>'),'还没有销售单。有库存的货品可直接出单。'));
+  } else {
+    panel('类目清单',data.categories.length+' 个类目',table(['类目名称','货品规格','操作'],data.categories.map((c,i)=>'<tr><td><b>'+safe(c)+'</b></td><td>'+data.products.filter(p=>p.category===c).length+'</td><td><button data-action="category" data-id="'+i+'">重命名</button></td></tr>'),'暂无类目。'));
+  }
+}
+function visibleProducts() {
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return data.products.filter(p => {
+    const searchable = [p.sku,p.name,p.location,p.category,p.color,p.size].join(' ').toLowerCase();
+    return terms.every(term=>searchable.includes(term)) && (!category || category===p.category) &&
+      (!lifecycle || lifecycle===stage(p)) && (!stock || (stock==='out' ? p.qty===0 : p.qty>0 && p.qty<=p.min));
+  });
+}
+function productRows() {
+  const products = visibleProducts();
+  byId('panelDescription').textContent = '显示 '+products.length+' / '+data.products.length+' 种规格';
+  byId('rows').innerHTML = table(['货品 / 款号','类目','颜色 / 尺码','库位','进价','售价','库存','生命周期','操作'],products.map(p =>
+    '<tr><td><b>'+safe(p.name)+'</b><span class="sub">'+safe(p.sku)+'</span></td><td>'+safe(p.category)+'</td><td>'+safe(p.color)+' / '+safe(p.size)+'</td><td>'+safe(p.location || '未设置')+'</td><td>'+money(p.cost)+'</td><td>'+money(p.price)+'</td><td><span class="pill '+(!p.qty?'none':p.qty<=p.min?'low':'')+'">'+p.qty+' 件'+(!p.qty?' · 售罄':p.qty<=p.min?' · 低库存':'')+'</span></td><td><span class="pill '+(stage(p)==='新品'?'fresh':'legacy')+'">'+stage(p)+'</span></td><td><button data-action="product" data-id="'+safe(p.id)+'">查看 / 编辑</button></td></tr>'
+  ), data.products.length ? '没有匹配的货品。' : '清单是空的。点击「新增货品」录入第一款服装。');
+}
+function movementTable(limit = movementList(data).length) {
+  const records = movementList(data).slice().reverse().slice(0,limit);
+  return table(['时间','货品规格','变动件数','结余','原因'],records.map(m=>
+    '<tr><td>'+time(m.date)+'</td><td><b>'+safe(m.name)+'</b><span class="sub">'+safe(m.sku+' · '+m.color+' / '+m.size)+'</span></td><td><span class="pill '+(m.change<0?'low':'')+'">'+(m.change>0?'+':'')+m.change+'</span></td><td>'+m.balance+'</td><td>'+safe(m.reason)+'</td></tr>'
+  ),'暂无出入库记录。');
+}
+function adjustStock(direction) {
+  const inbound = direction === 1;
+  const title = inbound ? '快速入库' : '快速出库';
+  const choices = data.products.filter(p=>inbound || p.qty>0);
+  openForm(title,'<div class="grid"><label class="wide">货品规格<select name="productId" required><option value="">请选择货品</option>'+
+    choices.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name+' · '+p.sku+' · '+p.color+' / '+p.size+'（现存 '+p.qty+' 件）')+'</option>').join('')+
+    '</select></label>'+field('count','数量（件）',1,'type="number" min="1" max="1000000" step="1" required')+
+    field('reason','原因',inbound?'到货补货':'其他出库','required maxlength="100"')+'</div>',title,async values=>{
+      const next = structuredClone(data);
+      const p = next.products.find(item=>item.id===values.get('productId'));
+      const count = Number(values.get('count'));
+      const reason = values.get('reason').trim();
+      if (!p || !Number.isSafeInteger(count) || count<1 || !reason) throw Error('请选择货品并填写有效数量和原因。');
+      const balance = p.qty + direction*count;
+      if (balance<0) throw Error('库存不足，当前剩余 '+p.qty+' 件。');
+      if (balance>1000000) throw Error('单个规格库存最多可登记 100 万件。');
+      p.qty = balance;
+      recordMovement(next,p,direction*count,reason);
+      await save(next,(inbound?'入库':'出库')+'已保存，当前结余 '+balance+' 件。');
+    });
+}
+function openForm(title, html, button, handler) {
+  byId('dialogTitle').textContent = title;
+  form.innerHTML = html + '<p id="formError" role="alert"></p><div class="dialog-actions"><button type="button" data-action="close">'+(handler?'取消':'关闭')+'</button>'+(handler?'<button class="primary" type="submit">'+button+'</button>':'<button class="primary" type="button" data-action="print">打印 / 保存 PDF</button>')+'</div>';
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (!handler || busy) return;
+    busy = true;
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
+    byId('formError').textContent = '';
+    try { await handler(new FormData(form)); }
+    catch (error) { byId('formError').textContent = error.message || '保存失败，请重试。'; }
+    finally { busy = false; submit.disabled = false; }
+  };
+  dialog.showModal();
+}
+const field = (name, label, value, attrs = 'required maxlength="100"') => '<label>'+label+'<input name="'+name+'" value="'+safe(value)+'" '+attrs+'></label>';
+const integer = 'type="number" min="0" max="1000000" step="1" required';
+const price = 'type="number" min="0" max="1000000" step="0.01" required';
+function product(productId) {
+  const p = data.products.find(item=>item.id===productId);
+  const draft = p ?? {name:'',sku:'',category:category||data.categories[0],color:'',size:'',location:'',cost:0,price:0,qty:0,min:3,notes:'',lifecycle:'新品'};
+  openForm(p?'货品详情':'新增货品','<div class="grid">'+field('name','货品名称',draft.name)+field('sku','款号',draft.sku)+
+    '<label>产品类目<select name="category" required>'+data.categories.map(c=>'<option'+(c===draft.category?' selected':'')+'>'+safe(c)+'</option>').join('')+'</select></label>'+
+    field('location','库位',draft.location,'maxlength="100" placeholder="例如 A 区 2 排"')+field('color','颜色',draft.color)+field('size','尺码',draft.size)+
+    field('cost','进价（元）',draft.cost/100,price)+field('price','售价（元）',draft.price/100,price)+field('qty','现存量（件）',draft.qty,integer)+field('min','低库存阈值（件）',draft.min,integer)+
+    '<label>生命周期<select name="lifecycle">'+['新品','老品','未标记'].map(label=>'<option'+(label===stage(draft)?' selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
+    '<label class="wide">备注<textarea name="notes" maxlength="500" rows="2">'+safe(draft.notes)+'</textarea></label></div>','保存货品', async values => {
+      const next = structuredClone(data);
+      const item = Object.fromEntries([...values].map(([k,v])=>[k,v.trim()]));
+      if (['name','sku','color','size'].some(k=>!item[k])) throw Error('请填写货品名称、款号、颜色和尺码。');
+      const same = other => ['sku','color','size'].every(k => other[k].toLowerCase()===item[k].toLowerCase());
+      if (next.products.some(other=>other.id!==productId && same(other))) throw Error('此款号、颜色和尺码组合已存在。');
+      item.id = productId || id();
+      for (const key of ['qty','min']) item[key] = Number(item[key]);
+      for (const key of ['cost','price']) item[key] = Math.round(Number(item[key])*100);
+      if (p) next.products[next.products.findIndex(other=>other.id===productId)] = item;
+      else next.products.unshift(item);
+      recordMovement(next,item,item.qty-(p?.qty??0),p?'库存调整':'初始入库');
+      await save(next,'货品已保存。');
+    });
+}
+function editCategory(index) {
+  const old = index === undefined ? undefined : data.categories[Number(index)];
+  openForm(old?'重命名类目':'新增类目','<div class="grid">'+field('name','类目名称',old,'required maxlength="30"')+'</div>','保存类目',async values=>{
+    const name = values.get('name').trim();
+    if (!name || data.categories.some(c=>c!==old && c.toLowerCase()===name.toLowerCase())) throw Error('请输入未使用的类目名称。');
+    const next = structuredClone(data);
+    if (old) {
+      next.categories[Number(index)] = name;
+      next.products.forEach(p=>{if(p.category===old) p.category=name;});
+    } else next.categories.push(name);
+    await save(next,'类目已保存。');
+    if(category===old) { category=name; render(); }
+  });
+}
+function sale() {
+  const choices = data.products.filter(p=>p.qty>0);
+  openForm('新建销售单','<div id="lines"></div><div class="order-bottom"><button type="button" id="addLine">＋ 添加货品</button><strong>合计 <span id="total">¥0.00</span></strong></div><p class="muted">保存销售单后，系统会扣减对应颜色和尺码的库存。</p>','确认出单',async ()=>{
+    const next = structuredClone(data);
+    const lines = [...byId('lines').children].map(row=>{
+      const p = next.products.find(item=>item.id===row.querySelector('select').value);
+      const [countInput, priceInput] = row.querySelectorAll('input');
+      const count = Number(countInput.value);
+      const salePrice = Math.round(Number(priceInput.value)*100);
+      if (!p || !Number.isSafeInteger(count) || count<=0 || p.qty<count) {
+        throw Error(p ? p.name+'（'+p.color+' / '+p.size+'）库存不足，剩余 '+p.qty+' 件。' : '请选择货品。');
+      }
+      p.qty -= count;
+      recordMovement(next,p,-count,'销售出库');
+      return {name:p.name,sku:p.sku,color:p.color,size:p.size,count,price:salePrice};
+    });
+    const orderId = id();
+    const date = new Date();
+    const dateCode = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(date).replaceAll('-','');
+    const number = 'XS-'+dateCode+'-'+orderId.slice(0,8).toUpperCase();
+    next.orders.push({id:orderId,number,date:date.toISOString(),lines,total:lines.reduce((n,l)=>n+l.count*l.price,0)});
+    await save(next,'已出单，库存已扣减。');
+    receipt(orderId);
+  });
+  const lines = byId('lines');
+  const total = () => {
+    let sum = 0;
+    for (const row of lines.children) {
+      const [count, amount] = row.querySelectorAll('input');
+      sum += Number(count.value)*Math.round(Number(amount.value)*100);
+      row.querySelector('button').disabled = lines.children.length===1;
+    }
+    byId('total').textContent = money(sum);
+  };
+  const add = () => {
+    const row = document.createElement('div');
+    row.className='order-line';
+    row.innerHTML = '<label>货品<select required><option value="">请选择货品</option>'+choices.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name+' · '+p.sku+' · '+p.color+' / '+p.size+'（余 '+p.qty+' 件）')+'</option>').join('')+'</select></label>'+
+      field('count','件数',1,'type="number" min="1" max="1000000" required')+field('amount','单价（元）','',price)+'<button type="button" aria-label="移除此货品">移除</button>';
+    row.querySelector('select').onchange = event => {
+      const selected = choices.find(p=>p.id===event.target.value);
+      row.querySelector('[name=amount]').value = selected ? (selected.price/100).toFixed(2) : '';
+      total();
+    };
+    row.oninput = total;
+    row.querySelector('button').onclick = () => {row.remove();total();};
+    lines.append(row);
+    total();
+  };
+  byId('addLine').onclick = add;
+  add();
+}
+function receipt(orderId) {
+  const o = data.orders.find(item=>item.id===orderId);
+  openForm('销售单据','<div class="receipt"><p>单号　'+safe(o.number)+'</p><p>时间　'+time(o.date)+'</p>'+
+    table(['货品','件数','单价','金额'],o.lines.map(l=>'<tr><td>'+safe(l.name)+'<span class="sub">'+safe(l.sku+' · '+l.color+' / '+l.size)+'</span></td><td>'+l.count+'</td><td>'+money(l.price)+'</td><td>'+money(l.count*l.price)+'</td></tr>'),'')+
+    '<strong>实收 '+money(o.total)+'</strong></div>');
+}
+function exportProducts() {
+  const cell = value => {
+    const s = String(value ?? '');
+    return '"'+(/^[\s]*[=+\-@]/.test(s) ? "'" : '')+s.replaceAll('"','""')+'"';
+  };
+  const rows = [['货品名称','款号','类目','颜色','尺码','库位','进价','售价','库存','低库存阈值','生命周期','实盘数量','盘点差异（实盘减账面）','备注'],...(tab==='products'?visibleProducts():data.products).map(p=>[p.name,p.sku,p.category,p.color,p.size,p.location,(p.cost/100).toFixed(2),(p.price/100).toFixed(2),p.qty,p.min,stage(p),'','',p.notes])];
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url; link.download='门店库存盘点表.csv'; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status('已导出 CSV 盘点表。库存页按当前筛选范围导出。');
+}
+dialog.addEventListener('cancel',event=>{if(busy) event.preventDefault();});
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if (!button || !data || busy) return;
+  if (button.dataset.tab) {tab=button.dataset.tab;status('');render();return;}
+  const actions={product,category:editCategory,order:sale,inbound:()=>adjustStock(1),outbound:()=>adjustStock(-1),receipt,export:exportProducts,close:()=>dialog.close(),print:()=>window.print()};
+  actions[button.dataset.action]?.(button.dataset.id);
+});
+load();
+window.addEventListener('storage',event=>{
+  if (event.key===storageKey && !dialog.open && !busy) load(true);
+});
+setInterval(()=>{
+  if (!document.hidden && !dialog.open && !busy) load(true);
+},15000);
+document.addEventListener('visibilitychange',()=>{
+  if (!document.hidden && !dialog.open && !busy) load(true);
+});
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script>
+</body>
+</html>
